@@ -3,219 +3,352 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LOKA | سوقك الإلكتروني</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOKA | سوقك في مكان واحد</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
-:root{--p:#291044;--p2:#452064;--g:#d8b45a;--bg:#f6f3f9;--card:#fff;--t:#291d34;--m:#887d91;--line:#e8e0ed}
-body.dark{--bg:#17121e;--card:#251c30;--t:#f8f1fc;--m:#b9aabd;--line:#41344b}
+:root{--bg:#f5f2fa;--card:#fff;--text:#24133e;--muted:#776b87;--purple:#54218a;--gold:#d6ad48;--line:#e8e0ef}
+body.dark{--bg:#171020;--card:#241832;--text:#fff;--muted:#c1b4ce;--line:#40304e}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--t);font-family:Arial,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-header{background:var(--p);color:white;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--g)}
-.logo{font-size:30px;font-weight:bold;color:var(--g);letter-spacing:2px}
-.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--g);color:var(--p);font-weight:bold}
-.btn2{background:var(--p2);color:white}
-.btn3{background:transparent;color:white;border:1px solid var(--g)}
-.hero{background:linear-gradient(120deg,#291044,#593078);color:white;text-align:center;padding:32px 15px}
-.hero h1{margin:0 0 10px}.hero p{color:#eee;line-height:1.7}
-.search{max-width:600px;margin:18px auto 0}
-.search input{width:100%;padding:14px;border:0;border-radius:10px}
-nav{display:flex;gap:8px;overflow-x:auto;padding:14px;background:var(--card);border-bottom:1px solid var(--line)}
-nav button{white-space:nowrap;border:1px solid var(--line);background:var(--bg);color:var(--t);border-radius:22px;padding:10px 14px}
-nav button.active{background:var(--p);color:white}
-main{max-width:1150px;margin:auto;padding:20px 15px}
-h2{font-size:21px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
-.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.photo{height:135px;background:var(--bg);border-radius:11px;display:grid;place-items:center;font-size:62px}
-.card h3{margin:12px 0 6px}
-.price{color:#b28a36;font-size:19px;font-weight:bold}
-.muted{color:var(--m);font-size:13px}
-.card button{width:100%;margin-top:9px}
-.panel{margin:22px 0}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--t)}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cartitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.notice{padding:13px;background:#fff4d9;color:#634817;border-radius:9px;line-height:1.7;font-size:14px}
-body.dark .notice{background:#45351e;color:#ffe4a1}
-footer{background:var(--p);color:white;text-align:center;padding:25px;margin-top:30px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#35105e,#7133a0);color:white;padding:16px}
+.top{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:900;color:#f4d47d;letter-spacing:2px}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px}
+.gold{background:var(--gold);color:#291640;font-weight:bold}
+.outline{background:transparent;border:1px solid #d9bd75;color:white}
+main{max-width:1100px;margin:auto;padding:16px}
+.hero{background:linear-gradient(120deg,#54218a,#8b55b3);color:white;padding:25px;border-radius:18px;margin:16px 0}
+.hero h1{margin:0 0 10px;font-size:27px}
+.search{display:flex;gap:8px;margin:16px 0}
+.search input{flex:1}
+input,select,textarea{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px;width:100%;min-width:0}
+.categories{display:flex;gap:8px;overflow:auto;padding:8px 0 16px}
+.categories button{white-space:nowrap;background:var(--card);color:var(--text);border:1px solid var(--line)}
+.categories button.active{background:var(--purple);color:white}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.photo{height:125px;background:linear-gradient(135deg,#eee2fa,#d9c3ef);display:flex;align-items:center;justify-content:center;font-size:48px}
+.card-content{padding:12px}
+.card h3{font-size:15px;margin:4px 0 8px}
+.price{font-weight:bold;color:#b58a27;margin:8px 0}
+.muted{color:var(--muted);font-size:13px}
+.card button{width:100%;margin-top:8px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-grid .wide{grid-column:1/-1}
 .hidden{display:none!important}
-.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:15px;z-index:5}
-.modalbox{background:var(--card);color:var(--t);padding:22px;border-radius:15px;width:min(420px,100%)}
-@media(max-width:550px){.form{grid-template-columns:1fr}header{justify-content:center;text-align:center}}
+footer{text-align:center;padding:25px;color:var(--muted)}
+#message{padding:12px;border-radius:10px;margin:12px 0;display:none;background:var(--card);border:1px solid var(--line)}
+@media(max-width:550px){.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.hero h1{font-size:22px}}
 </style>
 </head>
 <body>
 <header>
- <div><div class="logo">LOKA</div><div class="muted" style="color:#eee">سوقك في مكان واحد</div></div>
- <div class="actions">
-  <span id="userInfo">زائر</span>
-  <button class="btn" id="loginBtn" onclick="loginPi()">تسجيل الدخول بـ Pi</button>
-  <button class="btn btn2 hidden" id="logoutBtn" onclick="logout()">خروج</button>
-  <button class="btn btn3" onclick="toggleTheme()">☼ / ☾</button>
+ <div class="top">
+  <div class="logo">LOKA</div>
+  <div>
+   <button class="outline" onclick="toggleTheme()">☀️ / 🌙</button>
+   <select id="language" onchange="changeLanguage()" style="width:auto">
+    <option value="ar">العربية</option><option value="en">English</option>
+    <option value="hi">हिन्दी</option><option value="zh">中文</option>
+    <option value="vi">Tiếng Việt</option><option value="ru">Русский</option>
+    <option value="fr">Français</option><option value="de">Deutsch</option>
+    <option value="es">Español</option><option value="it">Italiano</option>
+   </select>
+  </div>
  </div>
 </header>
 
-<section class="hero">
- <h1>اكتشف عالم LOKA</h1>
- <p>اكتشف المنتجات والخدمات وتواصل مباشرة مع البائعين</p>
- <div class="search"><input id="search" placeholder="ابحث عن منتج أو خدمة..." oninput="render()"></div>
-</section>
-
-<nav id="categories">
- <button class="active" data-cat="all">الكل</button>
- <button data-cat="electronics">إلكترونيات</button>
- <button data-cat="fashion">أزياء</button>
- <button data-cat="cars">سيارات</button>
- <button data-cat="realestate">عقارات</button>
- <button data-cat="services">خدمات</button>
- <button data-cat="food">طعام</button>
- <button data-cat="home">منزل وأثاث</button>
- <button data-cat="gifts">هدايا</button>
- <button data-cat="beauty">جمال</button>
-</nav>
-
 <main>
- <div class="row"><h2>المنتجات والإعلانات</h2><span id="count" class="muted"></span></div>
- <div class="notice">المنتجات الحالية تجريبية لعرض المتجر. الدفع الحقيقي لن يُفعّل إلا بعد اكتمال تأمين الطلبات على السيرفر.</div>
- <section class="products" id="products"></section>
+ <div class="hero">
+  <h1 id="heroTitle">كل ما تبحث عنه في مكان واحد</h1>
+  <p id="heroDesc">تسوّق، اكتشف، أعلن، وتواصل مباشرة مع البائع.</p>
+  <button class="gold" onclick="document.getElementById('adPanel').scrollIntoView({behavior:'smooth'})" id="addAdHero">＋ أضف إعلانك</button>
+ </div>
 
- <section class="panel">
-  <div class="row"><h2>سلة المشتريات</h2><span id="cartCount" class="muted">0 منتجات</span></div>
-  <div id="cartItems" class="muted">السلة فارغة.</div>
-  <h3 id="total">الإجمالي: 0 Pi</h3>
-  <button class="btn" style="width:100%" onclick="checkout()">شراء بالـ Pi</button>
-  <p class="muted" id="paymentMessage">الدفع غير مفعّل حتى اكتمال تأمين نظام الطلبات.</p>
- </section>
-
- <section class="panel">
-  <h2>أضف إعلانك</h2>
-  <div class="form">
-   <input id="adName" placeholder="اسم المنتج أو الخدمة">
-   <input id="adPrice" type="number" min="0" step="0.01" placeholder="السعر">
-   <select id="adCat">
-    <option value="electronics">إلكترونيات</option><option value="fashion">أزياء</option>
-    <option value="cars">سيارات</option><option value="realestate">عقارات</option>
-    <option value="services">خدمات</option><option value="food">طعام</option>
-    <option value="home">منزل وأثاث</option><option value="gifts">هدايا</option>
-    <option value="beauty">جمال</option>
-   </select>
-   <input id="adDesc" placeholder="وصف الإعلان">
+ <div class="panel">
+  <div class="section-head">
+   <strong id="accountTitle">حساب Pi</strong>
+   <span id="accountStatus" class="muted">لم يتم تسجيل الدخول</span>
   </div>
-  <button class="btn" style="margin-top:12px" onclick="addAd()">إرسال الإعلان</button>
-  <p class="muted" id="adMessage"></p>
- </section>
+  <button class="gold" onclick="loginPi()" id="loginBtn">تسجيل الدخول باستخدام Pi</button>
+  <button class="outline" style="color:var(--text);border-color:var(--line)" onclick="logoutPi()" id="logoutBtn">تسجيل الخروج</button>
+ </div>
+
+ <div class="search">
+  <input id="searchInput" placeholder="ابحث عن منتج أو خدمة أو مكان..." oninput="render()">
+  <button class="gold" onclick="render()">⌕</button>
+ </div>
+
+ <div class="categories" id="categories"></div>
+
+ <div class="section-head">
+  <h2 id="productsTitle">اكتشف السوق</h2>
+  <select id="sort" onchange="render()" style="width:auto">
+   <option value="new">الأحدث</option>
+   <option value="low">السعر: الأقل أولاً</option>
+   <option value="high">السعر: الأعلى أولاً</option>
+  </select>
+ </div>
+
+ <div id="message"></div>
+ <div class="grid" id="products"></div>
+
+ <div class="panel" id="adPanel">
+  <h2 id="adTitle">＋ أضف إعلانك</h2>
+  <p class="muted" id="adNote">أضف تفاصيل إعلانك لعرضه على هذا الجهاز.</p>
+  <form id="adForm" class="form-grid">
+   <input id="adName" placeholder="عنوان الإعلان" required>
+   <select id="adCategory" required></select>
+   <input id="adPrice" type="number" min="0" step="0.01" placeholder="السعر">
+   <select id="adCurrency"><option>EGP</option><option>USD</option><option>EUR</option><option>Pi</option></select>
+   <input id="adLocation" placeholder="الموقع / المدينة">
+   <input id="adPhone" placeholder="رقم الهاتف أو واتساب">
+   <input id="adImage" class="wide" type="url" placeholder="رابط صورة الإعلان (اختياري)">
+   <textarea id="adDescription" class="wide" rows="3" placeholder="وصف الإعلان"></textarea>
+   <button class="gold wide" type="submit" id="publishBtn">نشر الإعلان</button>
+  </form>
+ </div>
+
+ <div class="panel">
+  <div class="section-head">
+   <h2 id="cartTitle">🛒 سلة المشتريات</h2>
+   <strong id="cartCount">0</strong>
+  </div>
+  <div id="cartItems" class="muted">السلة فارغة</div>
+  <div class="section-head">
+   <strong id="cartTotal">الإجمالي: 0 Pi</strong>
+   <button class="gold" onclick="checkout()" id="checkoutBtn">الدفع باستخدام Pi</button>
+  </div>
+  <p class="muted" id="paymentNote">الدفع يتم عبر محفظة Pi بعد تسجيل الدخول.</p>
+ </div>
 </main>
 
-<div id="detailModal" class="modal hidden" onclick="closeDetails(event)">
- <div class="modalbox">
-  <div class="row"><h2 id="detailName"></h2><button class="btn btn2" onclick="hideDetails()">إغلاق</button></div>
-  <div id="detailIcon" style="font-size:65px;text-align:center"></div>
-  <p id="detailPrice" class="price"></p>
-  <p id="detailDesc"></p>
-  <button class="btn" id="detailAdd" style="width:100%">أضف إلى السلة</button>
- </div>
-</div>
-
-<footer><div class="logo">LOKA</div><p>منصة تجمع البائعين والمشترين</p><small>LOKA Marketplace</small></footer>
+<footer>LOKA © 2026 — Your Marketplace</footer>
 
 <script>
-const products=[
-{id:"1",name:"سماعة لاسلكية",price:.5,cat:"electronics",icon:"🎧",desc:"منتج تجريبي للعرض داخل المتجر."},
-{id:"2",name:"ساعة أنيقة",price:1,cat:"fashion",icon:"⌚",desc:"منتج تجريبي للعرض داخل المتجر."},
-{id:"3",name:"حقيبة عصرية",price:.7,cat:"fashion",icon:"👜",desc:"منتج تجريبي للعرض داخل المتجر."},
-{id:"4",name:"جراب هاتف",price:.2,cat:"electronics",icon:"📱",desc:"منتج تجريبي للعرض داخل المتجر."},
-{id:"5",name:"كابل شحن",price:.1,cat:"electronics",icon:"🔌",desc:"منتج تجريبي للعرض داخل المتجر."},
-{id:"6",name:"هدية مميزة",price:.4,cat:"gifts",icon:"🎁",desc:"منتج تجريبي للعرض داخل المتجر."},
-{id:"7",name:"ديكور منزلي",price:.8,cat:"home",icon:"🏠",desc:"منتج تجريبي للعرض داخل المتجر."}
+const API = "";
+const CATEGORIES = [
+ "الكل","فنادق وإقامة","طيران وتذاكر","رحلات وأنشطة",
+ "منتجات","عقارات وإيجار","خدمات","سيارات","إلكترونيات",
+ "أزياء","طعام","جمال","منزل وأثاث","هدايا"
 ];
-let cart=[],user=null,accessToken=null,category="all";
-try{if(window.Pi)Pi.init({version:"2.0",sandbox:false})}catch(e){console.error(e)}
 
-function loginPi(){
- if(!window.Pi){alert("افتح LOKA من Pi Browser لتسجيل الدخول.");return}
- Pi.authenticate(["username","payments"],function(payment){
-  console.log("Incomplete payment:",payment);
- }).then(auth=>{
-  user=auth.user;accessToken=auth.accessToken;
-  document.getElementById("userInfo").textContent="مرحبًا "+user.username;
-  document.getElementById("loginBtn").classList.add("hidden");
-  document.getElementById("logoutBtn").classList.remove("hidden");
- }).catch(e=>{console.error(e);alert("تعذر تسجيل الدخول. حاول من Pi Browser.")});
+const PRODUCTS = [
+ {id:"1",name:"سماعة لاسلكية",price:0.5,cat:"منتجات",icon:"🎧"},
+ {id:"2",name:"ساعة أنيقة",price:1,cat:"منتجات",icon:"⌚"},
+ {id:"3",name:"حقيبة عصرية",price:0.7,cat:"أزياء",icon:"👜"},
+ {id:"4",name:"جراب هاتف",price:0.2,cat:"إلكترونيات",icon:"📱"},
+ {id:"5",name:"كابل شحن",price:0.1,cat:"إلكترونيات",icon:"🔌"},
+ {id:"6",name:"هدية مميزة",price:0.4,cat:"هدايا",icon:"🎁"},
+ {id:"7",name:"ديكور منزلي",price:0.8,cat:"منزل وأثاث",icon:"🏠"}
+];
+
+const translations = {
+ ar:{hero:"كل ما تبحث عنه في مكان واحد",desc:"تسوّق، اكتشف، أعلن، وتواصل مباشرة مع البائع.",login:"تسجيل الدخول باستخدام Pi",search:"ابحث عن منتج أو خدمة أو مكان...",market:"اكتشف السوق",ad:"أضف إعلانك",publish:"نشر الإعلان",cart:"سلة المشتريات",pay:"الدفع باستخدام Pi",all:"الكل"},
+ en:{hero:"Everything you need in one place",desc:"Shop, discover, advertise and contact sellers directly.",login:"Sign in with Pi",search:"Search products, services or places...",market:"Explore the marketplace",ad:"Add your listing",publish:"Publish listing",cart:"Shopping cart",pay:"Pay with Pi",all:"All"},
+ hi:{hero:"आपकी ज़रूरत की हर चीज़ एक जगह",desc:"खरीदें, खोजें और विक्रेताओं से संपर्क करें।",login:"Pi से लॉगिन",search:"खोजें...",market:"मार्केटप्लेस",ad:"विज्ञापन जोड़ें",publish:"प्रकाशित करें",cart:"कार्ट",pay:"Pi से भुगतान",all:"सभी"},
+ zh:{hero:"您需要的一切尽在一处",desc:"购物、发现并联系卖家。",login:"使用 Pi 登录",search:"搜索商品或服务...",market:"探索市场",ad:"发布广告",publish:"发布",cart:"购物车",pay:"使用 Pi 支付",all:"全部"},
+ vi:{hero:"Mọi thứ bạn cần ở một nơi",desc:"Mua sắm và liên hệ trực tiếp với người bán.",login:"Đăng nhập Pi",search:"Tìm kiếm...",market:"Khám phá",ad:"Đăng quảng cáo",publish:"Đăng tin",cart:"Giỏ hàng",pay:"Thanh toán Pi",all:"Tất cả"},
+ ru:{hero:"Всё необходимое в одном месте",desc:"Покупайте и связывайтесь с продавцами.",login:"Войти через Pi",search:"Поиск...",market:"Рынок",ad:"Добавить объявление",publish:"Опубликовать",cart:"Корзина",pay:"Оплатить Pi",all:"Все"},
+ fr:{hero:"Tout ce dont vous avez besoin au même endroit",desc:"Achetez et contactez directement les vendeurs.",login:"Se connecter avec Pi",search:"Rechercher...",market:"Explorer le marché",ad:"Ajouter une annonce",publish:"Publier",cart:"Panier",pay:"Payer avec Pi",all:"Tout"},
+ de:{hero:"Alles, was Sie brauchen, an einem Ort",desc:"Kaufen und Verkäufer direkt kontaktieren.",login:"Mit Pi anmelden",search:"Suchen...",market:"Marktplatz",ad:"Anzeige hinzufügen",publish:"Veröffentlichen",cart:"Warenkorb",pay:"Mit Pi bezahlen",all:"Alle"},
+ es:{hero:"Todo lo que necesitas en un solo lugar",desc:"Compra y contacta directamente con vendedores.",login:"Iniciar sesión con Pi",search:"Buscar...",market:"Explorar mercado",ad:"Añadir anuncio",publish:"Publicar",cart:"Carrito",pay:"Pagar con Pi",all:"Todo"},
+ it:{hero:"Tutto ciò che ti serve in un unico posto",desc:"Acquista e contatta direttamente i venditori.",login:"Accedi con Pi",search:"Cerca...",market:"Esplora il mercato",ad:"Aggiungi annuncio",publish:"Pubblica",cart:"Carrello",pay:"Paga con Pi",all:"Tutti"}
+};
+
+let user = null;
+let accessToken = null;
+let cart = [];
+let selectedCategory = "الكل";
+let ads = JSON.parse(localStorage.getItem("loka_ads") || "[]");
+let currentLang = "ar";
+
+function msg(text){
+ const el=document.getElementById("message");
+ el.textContent=text;el.style.display="block";
 }
-function logout(){
- user=null;accessToken=null;
- document.getElementById("userInfo").textContent="زائر";
- document.getElementById("loginBtn").classList.remove("hidden");
- document.getElementById("logoutBtn").classList.add("hidden");
+function toggleTheme(){document.body.classList.toggle("dark");}
+function changeLanguage(){
+ currentLang=document.getElementById("language").value;
+ const t=translations[currentLang] || translations.ar;
+ document.documentElement.lang=currentLang;
+ document.documentElement.dir=currentLang==="ar"?"rtl":"ltr";
+ document.getElementById("heroTitle").textContent=t.hero;
+ document.getElementById("heroDesc").textContent=t.desc;
+ document.getElementById("loginBtn").textContent=t.login;
+ document.getElementById("searchInput").placeholder=t.search;
+ document.getElementById("productsTitle").textContent=t.market;
+ document.getElementById("adTitle").textContent="＋ "+t.ad;
+ document.getElementById("publishBtn").textContent=t.publish;
+ document.getElementById("cartTitle").textContent="🛒 "+t.cart;
+ document.getElementById("checkoutBtn").textContent=t.pay;
+ renderCategories();
+ render();
 }
-function toggleTheme(){document.body.classList.toggle("dark")}
+
+function renderCategories(){
+ const el=document.getElementById("categories");
+ el.innerHTML="";
+ CATEGORIES.forEach(cat=>{
+  const b=document.createElement("button");
+  b.textContent=cat==="الكل"?(translations[currentLang]?.all||cat):cat;
+  if(cat===selectedCategory)b.classList.add("active");
+  b.onclick=()=>{selectedCategory=cat;renderCategories();render();};
+  el.appendChild(b);
+ });
+ const sel=document.getElementById("adCategory");
+ const old=sel.value;
+ sel.innerHTML=CATEGORIES.filter(x=>x!=="الكل").map(x=>`<option>${x}</option>`).join("");
+ if(old)sel.value=old;
+}
+
 function render(){
- const q=document.getElementById("search").value.toLowerCase();
- const list=products.filter(p=>(category==="all"||p.cat===category)&&p.name.toLowerCase().includes(q));
- const root=document.getElementById("products");root.innerHTML="";
- document.getElementById("count").textContent=list.length+" منتجات";
- list.forEach(p=>{
-  const card=document.createElement("article");card.className="card";
-  const photo=document.createElement("div");photo.className="photo";photo.textContent=p.icon;
-  const title=document.createElement("h3");title.textContent=p.name;
-  const price=document.createElement("div");price.className="price";price.textContent=p.price+" Pi";
-  const desc=document.createElement("p");desc.className="muted";desc.textContent=p.desc;
-  const details=document.createElement("button");details.className="btn btn2";details.textContent="التفاصيل";details.onclick=()=>showDetails(p.id);
-  const add=document.createElement("button");add.className="btn";add.textContent="أضف إلى السلة";add.onclick=()=>addCart(p.id);
-  card.append(photo,title,price,desc,details,add);root.append(card);
+ const q=document.getElementById("searchInput").value.trim().toLowerCase();
+ let items=[
+  ...PRODUCTS.map(p=>({...p,source:"product"})),
+  ...ads.map(a=>({...a,source:"ad"}))
+ ];
+ if(selectedCategory!=="الكل")items=items.filter(x=>x.cat===selectedCategory);
+ if(q)items=items.filter(x=>(x.name+" "+x.cat+" "+(x.location||"")+" "+(x.description||"")).toLowerCase().includes(q));
+ const sort=document.getElementById("sort").value;
+ if(sort==="low")items.sort((a,b)=>(a.price||0)-(b.price||0));
+ if(sort==="high")items.sort((a,b)=>(b.price||0)-(a.price||0));
+ const el=document.getElementById("products");
+ el.innerHTML="";
+ if(!items.length){el.innerHTML='<p class="muted">لا توجد نتائج.</p>';return;}
+ items.forEach(item=>{
+  const card=document.createElement("div");card.className="card";
+  const photo=item.image?`<img src="${escapeHtml(item.image)}" style="width:100%;height:125px;object-fit:cover">`:`<div class="photo">${item.icon||"📦"}</div>`;
+  card.innerHTML=photo+`<div class="card-content">
+   <h3>${escapeHtml(item.name)}</h3>
+   <div class="muted">${escapeHtml(item.cat||"")}</div>
+   <div class="price">${item.price||0} ${escapeHtml(item.currency||"Pi")}</div>
+   <div class="muted">${escapeHtml(item.location||"")}</div>
+   ${item.source==="product"?`<button class="gold" onclick="addToCart('${item.id}')">أضف للسلة</button>`:
+   `<button class="gold" onclick="contactSeller('${encodeURIComponent(item.phone||"")}')">تواصل مع البائع</button>`}
+  </div>`;
+  el.appendChild(card);
  });
 }
-function addCart(id){const p=products.find(x=>x.id===id);if(p){cart.push(p);renderCart()}}
+
+function escapeHtml(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function addToCart(id){
+ const p=PRODUCTS.find(x=>x.id===id);
+ if(!p)return;
+ cart.push(p);
+ renderCart();
+ msg("تمت إضافة "+p.name+" إلى السلة.");
+}
 function renderCart(){
- const root=document.getElementById("cartItems");root.innerHTML="";
- if(!cart.length)root.textContent="السلة فارغة.";
- cart.forEach((p,i)=>{
-  const row=document.createElement("div");row.className="cartitem";
-  const label=document.createElement("span");label.textContent=p.name+" — "+p.price+" Pi";
-  const remove=document.createElement("button");remove.className="btn btn2";remove.textContent="حذف";
-  remove.onclick=()=>{cart.splice(i,1);renderCart()};
-  row.append(label,remove);root.append(row);
- });
+ document.getElementById("cartCount").textContent=cart.length;
+ document.getElementById("cartItems").textContent=cart.length?cart.map(p=>p.name+" — "+p.price+" Pi").join(" | "):"السلة فارغة";
  const total=cart.reduce((s,p)=>s+p.price,0);
- document.getElementById("total").textContent="الإجمالي: "+total.toFixed(2)+" Pi";
- document.getElementById("cartCount").textContent=cart.length+" منتجات";
+ document.getElementById("cartTotal").textContent="الإجمالي: "+total.toFixed(2)+" Pi";
 }
-function showDetails(id){
- const p=products.find(x=>x.id===id);if(!p)return;
- document.getElementById("detailName").textContent=p.name;
- document.getElementById("detailIcon").textContent=p.icon;
- document.getElementById("detailPrice").textContent=p.price+" Pi";
- document.getElementById("detailDesc").textContent=p.desc;
- document.getElementById("detailAdd").onclick=()=>{addCart(id);hideDetails()};
- document.getElementById("detailModal").classList.remove("hidden");
+
+async function loginPi(){
+ try{
+  if(!window.Pi){msg("افتح التطبيق من Pi Browser لتسجيل الدخول.");return;}
+  Pi.init({version:"2.0",sandbox:false});
+  const auth=await Pi.authenticate(["username","payments"],onIncompletePaymentFound);
+  user=auth.user;
+  accessToken=auth.accessToken;
+  document.getElementById("accountStatus").textContent="مرحباً "+user.username;
+  msg("تم تسجيل الدخول بنجاح.");
+ }catch(e){msg("تعذر تسجيل الدخول: "+e.message);}
 }
-function hideDetails(){document.getElementById("detailModal").classList.add("hidden")}
-function closeDetails(e){if(e.target.id==="detailModal")hideDetails()}
-function checkout(){
- if(!user){alert("سجل الدخول باستخدام Pi أولًا.");return}
- if(!cart.length){alert("السلة فارغة.");return}
- document.getElementById("paymentMessage").textContent=
- "الدفع غير متاح بعد. نحتاج استكمال تأمين الطلبات وربط كل منتج بمعاملة موثوقة على السيرفر قبل خصم Pi.";
+
+function logoutPi(){
+ user=null;accessToken=null;
+ document.getElementById("accountStatus").textContent="لم يتم تسجيل الدخول";
+ msg("تم تسجيل الخروج.");
 }
-function addAd(){
- if(!user){alert("سجل الدخول أولًا.");return}
- const name=document.getElementById("adName").value.trim();
- const price=Number(document.getElementById("adPrice").value);
- const desc=document.getElementById("adDesc").value.trim();
- if(!name||!desc||!Number.isFinite(price)||price<=0){alert("أكمل بيانات الإعلان والسعر.");return}
- document.getElementById("adMessage").textContent=
- "تم استلام بيانات النموذج محليًا. نشر الإعلان يحتاج ربط قاعدة البيانات.";
+
+async function apiPost(path,data){
+ const response=await fetch(API+path,{
+  method:"POST",
+  headers:{"Content-Type":"application/json","Authorization":"Bearer "+accessToken},
+  body:JSON.stringify(data)
+ });
+ const result=await response.json();
+ if(!response.ok||!result.success)throw new Error(result.error||"Server request failed");
+ return result;
 }
-document.querySelectorAll("#categories button").forEach(b=>b.onclick=()=>{
- document.querySelectorAll("#categories button").forEach(x=>x.classList.remove("active"));
- b.classList.add("active");category=b.dataset.cat;render();
+
+function onIncompletePaymentFound(payment){
+ console.log("Incomplete Pi payment:",payment);
+}
+
+async function checkout(){
+ if(!user||!accessToken){msg("سجل الدخول باستخدام Pi أولاً.");return;}
+ if(!cart.length){msg("السلة فارغة.");return;}
+ if(cart.length!==1){msg("اشترِ كل منتج في عملية مستقلة حالياً.");return;}
+ const product=cart[0];
+ const btn=document.getElementById("checkoutBtn");
+ btn.disabled=true;
+ try{
+  const order=await apiPost("/api/pi/order",{productId:product.id});
+  if(order.amount!==product.price){throw new Error("السعر غير متطابق. حدّث الصفحة.");}
+  Pi.createPayment({
+   amount:order.amount,
+   memo:"LOKA - "+order.product,
+   metadata:{product:order.product,productId:order.productId}
+  },{
+   onReadyForServerApproval:async paymentId=>{
+    try{
+     await apiPost("/api/pi/approve",{paymentId});
+     msg("تم اعتماد عملية الدفع. أكمل خطوات المحفظة.");
+    }catch(e){msg("تعذر اعتماد الدفع: "+e.message);}
+   },
+   onReadyForServerCompletion:async(paymentId,txid)=>{
+    try{
+     await apiPost("/api/pi/complete",{paymentId,txid});
+     msg("تم إتمام الدفع بنجاح. شكراً لشرائك من LOKA!");
+     cart=[];renderCart();
+    }catch(e){msg("تعذر تأكيد إتمام الدفع: "+e.message);}
+   },
+   onCancel:paymentId=>msg("تم إلغاء عملية الدفع."),
+   onError:error=>msg("حدث خطأ في الدفع: "+(error?.message||"حاول مرة أخرى."))
+  });
+ }catch(e){msg("لم تبدأ عملية الدفع: "+e.message);}
+ finally{btn.disabled=false;}
+}
+
+function contactSeller(phone){
+ if(!phone){msg("البائع لم يضف رقم تواصل.");return;}
+ window.open("https://wa.me/"+decodeURIComponent(phone).replace(/\D/g,""),"_blank");
+}
+
+document.getElementById("adForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const ad={
+  id:"ad-"+Date.now(),
+  name:document.getElementById("adName").value.trim(),
+  cat:document.getElementById("adCategory").value,
+  price:Number(document.getElementById("adPrice").value)||0,
+  currency:document.getElementById("adCurrency").value,
+  location:document.getElementById("adLocation").value.trim(),
+  phone:document.getElementById("adPhone").value.trim(),
+  image:document.getElementById("adImage").value.trim(),
+  description:document.getElementById("adDescription").value.trim()
+ };
+ ads.unshift(ad);
+ localStorage.setItem("loka_ads",JSON.stringify(ads));
+ e.target.reset();
+ render();
+ msg("تم حفظ الإعلان على هذا الجهاز. لم يُنشر على خادم مشترك.");
 });
-render();renderCart();
+
+renderCategories();
+render();
+renderCart();
 </script>
 </body>
 </html>
