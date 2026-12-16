@@ -1,44 +1,66 @@
-// Vercel Serverless Function — Testnet only
-// Migrated from netlify/functions/approve.js
-// Route: POST /api/pi/approve
-// Env: PI_SECRET_KEY (Testnet Pi app secret — NOT the Mainnet value)
+
+const PI_API = "https://api.minepi.com/v2";
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method Not Allowed' });
-  }
-
-  const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
-  const { paymentId } = body;
-
-  if (!paymentId) {
-    return res.status(400).json({ error: 'Missing paymentId' });
-  }
-
-  // The Testnet secret stored in Vercel once contained an invisible
-  // U+200F character at its start (from copy-paste), which broke fetch()
-  // headers with a ByteString error. Strip every non-ASCII character
-  // and surrounding whitespace so a dirty env value still works.
-  const PI_SECRET_KEY = (process.env.PI_SECRET_KEY || '').replace(/[^\x20-\x7E]/g, '').trim();
-  if (!PI_SECRET_KEY) {
-    return res.status(500).json({ error: 'PI_SECRET_KEY is not configured' });
+  if (req.method !== "POST") {
+    return res.status(405).json({ success: false, error: "Method not allowed" });
   }
 
   try {
-    const response = await fetch(`https://api.minepi.com/v2/payments/${paymentId}/approve`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Key ${PI_SECRET_KEY}`,
-        'Content-Type': 'application/json',
-      },
+    const token = (req.headers.authorization || "").replace(/^Bearer /, "");
+    const { paymentId } = req.body || {};
+    const key = (process.env.PI_SECRET_KEY || "").replace(/[^\x20-\x7E]/g, "").trim();
+
+    if (!token || !paymentId || !key) {
+      return res.status(400).json({ success: false, error: "Missing required information" });
+    }
+
+    const userResponse = await fetch(`${PI_API}/me`, {
+      headers: { Authorization: `Bearer ${token}` }
     });
 
-    if (response.ok) {
-      return res.status(200).json({ approved: true });
+    if (!userResponse.ok) {
+      return res.status(401).json({ success: false, error: "User verification failed" });
     }
-    const error = await response.json().catch(() => ({ message: 'Pi API error' }));
-    return res.status(response.status).json({ error });
-  } catch (err) {
-    return res.status(500).json({ error: err.message });
+
+    const user = await userResponse.json();
+
+    const paymentResponse = await fetch(`${PI_API}/payments/${encodeURIComponent(paymentId)}`, {
+      headers: { Authorization: `Key ${key}` }
+    });
+
+    if (!paymentResponse.ok) {
+      return res.status(400).json({ success: false, error: "Payment lookup failed" });
+    }
+
+    const payment = await paymentResponse.json();
+
+    if (payment.user_uid !== user.uid) {
+      return res.status(403).json({ success: false, error: "Payment user mismatch" });
+    }
+
+    if (!payment.amount || !payment.metadata?.productId) {
+      return res.status(400).json({ success: false, error: "Invalid payment details" });
+    }
+
+    const approvedResponse = await fetch(
+      `${PI_API}/payments/${encodeURIComponent(paymentId)}/approve`,
+      {
+        method: "POST",
+        headers: { Authorization: `Key ${key}`, "Content-Type": "application/json" }
+      }
+    );
+
+    const data = await approvedResponse.json().catch(() => ({}));
+
+    if (!approvedResponse.ok) {
+      return res.status(400).json({ success: false, error: "Pi approval failed", details: data });
+    }
+
+    return res.status(200).json({ success: true, payment: data });
+
+  } catch (error) {
+    console.error("Pi approval error:", error);
+    return res.status(500).json({ success: false, error: "Approval failed" });
   }
 }
