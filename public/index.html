@@ -1,5 +1,195 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#6426c7"><title>LOKA</title><script src="https://sdk.minepi.com/pi-sdk.js"></script><style>
-:root{--p:#6426c7;--g:#d6ad55;--bg:#f7f5fb;--card:#fff;--ink:#211a2e;--line:#e9e2f2}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}header{background:linear-gradient(120deg,#40158e,var(--p));color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.logo{font-size:30px;font-weight:900}.logo span{color:var(--g)}button{border:0;border-radius:12px;padding:11px 16px;font-weight:bold;cursor:pointer}.gold{background:var(--g)}.white{background:white;color:var(--p)}.primary{background:var(--p);color:white}main{max-width:1050px;margin:24px auto;padding:0 16px}.hero{background:linear-gradient(120deg,#32106f,#7137d0);color:white;padding:28px;border-radius:22px}.hero p{line-height:1.8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}.cat,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}.cat b{display:block;font-size:27px}.toolbar{display:flex;gap:8px;margin:18px 0}.toolbar input{flex:1;padding:12px;border:1px solid var(--line);border-radius:12px}.notice{background:#fff7e5;padding:14px;border-radius:12px;line-height:1.8;margin-top:18px}footer{text-align:center;padding:24px;color:#777}dialog{border:0;border-radius:18px;width:min(440px,92%);padding:22px}dialog input,dialog textarea,dialog select{width:100%;padding:11px;margin:7px 0 13px;border:1px solid var(--line);border-radius:10px}body.dark{--bg:#171321;--card:#241d30;--ink:#f7f2ff;--line:#3c304b}body.dark .toolbar input{background:#241d30;color:white}
-</style></head><body><header><div class="logo">LO<span>KA</span></div><div><button id="theme">الوضع الليلي</button> <button class="white" id="login">الدخول عبر Pi</button></div><small id="status">سوق يجمع البائعين والمشترين</small></header><main><section class="hero"><h1>كل ما تبحث عنه، في مكان واحد</h1><p>اعرض منتجاتك وخدماتك واكتشف عروض البائعين.</p><button class="gold" id="add">+ أضف إعلاناً</button> <button class="white" id="plans">خدمات البائعين</button></section><h2>الأقسام</h2><section class="grid"><div class="cat"><b>🚗</b>سيارات</div><div class="cat"><b>🏠</b>عقارات</div><div class="cat"><b>📱</b>إلكترونيات</div><div class="cat"><b>👗</b>أزياء</div><div class="cat"><b>🛠️</b>خدمات</div><div class="cat"><b>🍽️</b>طعام</div><div class="cat"><b>🪑</b>أثاث</div><div class="cat"><b>🎁</b>هدايا</div><div class="cat"><b>💄</b>جمال</div></section><h2>اكتشف الإعلانات</h2><div class="toolbar"><input placeholder="ابحث عن منتج أو خدمة"></div><div class="card">ستظهر الإعلانات هنا بعد توصيل قاعدة البيانات.</div><div class="notice">تنبيه: تسجيل الدخول يحتاج إعداد التطبيق في Pi Developer Portal. الدفع غير مفعّل في هذه النسخة؛ يجب تنفيذ اعتماد وإكمال المدفوعات من خادم آمن والتحقق منها وفق وثائق Pi الرسمية. لا تدخل عبارة المحفظة أو المفتاح الخاص في التطبيق.</div></main><footer>© LOKA — منصة للإعلانات والتواصل. LOKA لا تبيع المنتجات بنفسها.</footer><dialog id="dlg"><button onclick="dlg.close()">إغلاق</button><h3>إضافة إعلان</h3><form id="form"><label>عنوان الإعلان<input required maxlength="80"></label><label>القسم<select><option>سيارات</option><option>عقارات</option><option>إلكترونيات</option><option>أزياء</option><option>خدمات</option><option>طعام</option></select></label><label>الوصف<textarea maxlength="500"></textarea></label><button class="primary">حفظ مسودة</button></form><small>مسودة محلية فقط؛ لا يتم النشر أو تحصيل رسوم.</small></dialog><dialog id="plansdlg"><button onclick="plansdlg.close()">إغلاق</button><h3>خدمات البائعين</h3><p>نشر إعلان — إعلان مميز — اشتراك شهري.</p><p>الأسعار والدفع غير مفعّلين حتى مراجعة السياسات وإعداد التكامل الرسمي.</p></dialog><script>
-const $=x=>document.getElementById(x);$('theme').onclick=()=>document.body.classList.toggle('dark');$('add').onclick=()=>{if(!window.lokaUser){$('status').textContent='سجّل الدخول عبر Pi أولاً';return}$('dlg').showModal()};$('plans').onclick=()=>$('plansdlg').showModal();$('form').onsubmit=e=>{e.preventDefault();$('dlg').close();$('status').textContent='تم حفظ المسودة لهذه الجلسة.'};$('login').onclick=async()=>{if(!window.Pi){$('status').textContent='افتح التطبيق داخل Pi Browser وتأكد من إعداد SDK.';return}try{Pi.init({version:'2.0',sandbox:false});const a=await Pi.authenticate(['username'],()=>{});window.lokaUser=a.user;$('status').textContent='تم تسجيل الدخول: '+a.user.username;$('login').textContent=a.user.username}catch(e){$('status').textContent='تعذر تسجيل الدخول؛ راجع إعدادات Pi Developer Portal.'}};
-</script></body></html>
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOKA | سوقك الإلكتروني</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<style>
+:root {
+  --purple:#291044;
+  --gold:#d8b45a;
+  --light:#f7f4fb;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:#24152f;
+}
+header{
+  background:var(--purple);
+  color:white;
+  padding:20px;
+  text-align:center;
+  border-bottom:3px solid var(--gold);
+}
+.logo{font-size:32px;font-weight:bold;color:var(--gold)}
+header p{margin:7px 0 0}
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  padding:15px;
+  background:white;
+}
+nav button{
+  border:1px solid #ddd;
+  background:white;
+  padding:10px 14px;
+  border-radius:20px;
+  cursor:pointer;
+}
+nav button.active{
+  background:var(--purple);
+  color:white;
+}
+.container{max-width:1100px;margin:auto;padding:18px}
+h2{color:var(--purple)}
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:16px;
+}
+.product{
+  background:white;
+  border-radius:15px;
+  padding:15px;
+  box-shadow:0 3px 12px #00000012;
+  text-align:center;
+  border:1px solid #eee;
+}
+.photo{
+  height:125px;
+  display:grid;
+  place-items:center;
+  font-size:65px;
+  background:#f2edf8;
+  border-radius:12px;
+}
+.product h3{margin:12px 0 6px}
+.price{
+  color:#79551a;
+  font-weight:bold;
+  font-size:19px;
+}
+.buy{
+  display:block;
+  width:100%;
+  margin-top:12px;
+  padding:12px;
+  border:0;
+  border-radius:9px;
+  background:var(--purple);
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+}
+.buy:disabled{opacity:.6;cursor:not-allowed}
+.notice{
+  margin:20px 0;
+  padding:14px;
+  background:#fff8e7;
+  border:1px solid #e6cb83;
+  border-radius:10px;
+  line-height:1.7;
+}
+footer{
+  margin-top:35px;
+  padding:25px;
+  text-align:center;
+  color:white;
+  background:var(--purple);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LOKA</div>
+  <p>اكتشف، اعرض، وتواصل مع البائعين</p>
+</header>
+
+<nav id="categories">
+  <button class="active" data-category="all">الكل</button>
+  <button data-category="electronics">إلكترونيات</button>
+  <button data-category="fashion">أزياء</button>
+  <button data-category="accessories">إكسسوارات</button>
+</nav>
+
+<main class="container">
+  <h2>منتجات مميزة</h2>
+
+  <div class="notice">
+    هذه منتجات تجريبية لعرض شكل المتجر فقط، وليست عروض بيع حقيقية.
+    الدفع الحقيقي غير مفعّل حتى اكتمال تأمين نظام الطلبات.
+  </div>
+
+  <section class="products" id="products"></section>
+</main>
+
+<footer>
+  <div class="logo">LOKA</div>
+  <p>سوق يجمع البائعين والمشترين في مكان واحد</p>
+  <small>LOKA Marketplace</small>
+</footer>
+
+<script>
+const products = [
+  {id:1,name:"سماعة لاسلكية",price:"0.5",category:"electronics",icon:"🎧"},
+  {id:2,name:"ساعة أنيقة",price:"1",category:"accessories",icon:"⌚"},
+  {id:3,name:"حقيبة عصرية",price:"0.7",category:"fashion",icon:"👜"},
+  {id:4,name:"جراب هاتف",price:"0.2",category:"accessories",icon:"📱"},
+  {id:5,name:"كابل شحن",price:"0.1",category:"electronics",icon:"🔌"}
+];
+
+const container = document.getElementById("products");
+
+function showProducts(category="all"){
+  container.innerHTML = "";
+
+  products
+    .filter(p => category==="all" || p.category===category)
+    .forEach(p => {
+      const card = document.createElement("article");
+      card.className = "product";
+
+      const photo = document.createElement("div");
+      photo.className = "photo";
+      photo.textContent = p.icon;
+
+      const name = document.createElement("h3");
+      name.textContent = p.name;
+
+      const price = document.createElement("div");
+      price.className = "price";
+      price.textContent = p.price + " Pi";
+
+      const button = document.createElement("button");
+      button.className = "buy";
+      button.textContent = "شراء بالـ Pi";
+      button.disabled = true;
+      button.title = "سيتم تفعيل الدفع بعد تأمين السيرفر";
+
+      card.append(photo,name,price,button);
+      container.appendChild(card);
+    });
+}
+
+document.querySelectorAll("#categories button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll("#categories button")
+      .forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    showProducts(button.dataset.category);
+  });
+});
+
+showProducts();
+</script>
+</body>
+</html>
